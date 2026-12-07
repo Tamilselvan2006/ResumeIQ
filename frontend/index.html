@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Analyze a resume against a job description.">
+  <title>ResumeIQ — AI Resume Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="brand-mark">R</span> Resume<span>IQ</span>
+  </a>
+
+  <div style="display:flex; align-items:center; gap:16px;">
+    <span id="loggedInUser" class="top-note">Welcome!</span>
+
+    <button
+      type="button"
+      onclick="logout()"
+      style="background:#16834a; color:white; border:0; padding:10px 18px; border-radius:8px; cursor:pointer; font-weight:600;"
+    >
+      Logout
+    </button>
+  </div>
+</header>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">CAREER TOOLKIT <span>•</span> SMART RESUME REVIEW</div>
+      <h1>Make your next move<br><span>your best one.</span></h1>
+      <p>See how your resume aligns with a job description, uncover skill gaps, and get practical ways to improve.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel form-panel">
+        <div class="section-heading">
+          <div><span class="step">01</span><h2>Upload your resume</h2></div>
+          <span class="file-hint">PDF or DOCX · 5 MB max</span>
+        </div>
+        <label class="dropzone" id="dropzone" for="resumeFile">
+          <input id="resumeFile" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          <span class="upload-icon">↑</span>
+          <strong id="fileTitle">Drop your resume here</strong>
+          <span id="fileSubtitle">or <u>browse files</u> from your device</span>
+        </label>
+
+        <div class="section-heading job-heading">
+          <div><span class="step">02</span><h2>Add the job description</h2></div>
+          <span class="file-hint">Be specific for better results</span>
+        </div>
+        <label class="sr-only" for="jobDescription">Job description</label>
+        <textarea id="jobDescription" placeholder="Paste the job description here — include responsibilities, required skills, and qualifications..."></textarea>
+        <div class="textarea-footer"><span id="charCount">0 characters</span><span>Minimum 50 characters</span></div>
+
+        <button id="analyzeBtn" class="primary-btn" type="button"><span>Analyze my resume</span><span>→</span></button>
+        <p class="privacy-note">Your resume is processed for this analysis and its extracted text is saved in the demo database. Avoid uploading sensitive documents.</p>
+        <p id="errorMessage" class="error-message" role="alert"></p>
+      </div>
+
+      <aside class="panel side-panel">
+        <div class="side-icon">✦</div>
+        <h3>A clearer picture<br>of your fit.</h3>
+        <p>Get an easy-to-understand breakdown, not a black-box verdict.</p>
+        <div class="benefit"><span>✓</span><div><b>Match score</b><small>A quick estimate of alignment</small></div></div>
+        <div class="benefit"><span>✓</span><div><b>Skill comparison</b><small>What matches and what may be missing</small></div></div>
+        <div class="benefit"><span>✓</span><div><b>Actionable tips</b><small>Ideas to strengthen your resume</small></div></div>
+        <div class="side-disclaimer">Scores are heuristic estimates, not hiring recommendations.</div>
+      </aside>
+    </section>
+
+    <section id="results" class="results hidden" aria-live="polite">
+      <div class="results-header"><div><div class="eyebrow">YOUR ANALYSIS</div><h2>Here's your resume snapshot</h2></div><button id="newAnalysisBtn" class="secondary-btn">New analysis ↗</button></div>
+      <div class="result-grid">
+        <div class="panel score-panel">
+          <div class="result-label">JOB DESCRIPTION MATCH</div>
+          <div class="score-ring" id="scoreRing"><div><strong id="scoreValue">0%</strong><small>match score</small></div></div>
+          <p id="scoreNote" class="score-note"></p>
+        </div>
+        <div class="panel skills-panel">
+          <div class="result-label">SKILL COMPARISON</div>
+          <h3>Skills found in your resume</h3>
+          <div id="matchedSkills" class="chips"></div>
+          <h3 class="missing-title">Skills to review</h3>
+          <div id="missingSkills" class="chips"></div>
+        </div>
+      </div>
+      <div class="panel suggestions-panel">
+        <div class="result-label">NEXT STEPS</div><h3>Ways to strengthen your resume</h3>
+        <ul id="suggestions"></ul>
+      </div>
+      <p class="disclaimer">Important: this tool uses keyword and document-structure heuristics. It may miss equivalent skills, context, or experience. Review all findings yourself.</p>
+    </section>
+
+    <section class="history-section">
+      <div class="history-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>Recent analyses</h2></div><button id="refreshHistory" class="text-btn">Refresh ↻</button></div>
+      <div id="historyList" class="history-list"><p class="muted">Loading recent analyses…</p></div>
+    </section>
+  </main>
+  <footer>Built for learning · ResumeIQ project demo</footer>
+  <script src="app.js"></script>
+</body>
+</html>

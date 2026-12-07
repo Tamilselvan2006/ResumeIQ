@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - ResumeIQ</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f3f7f4;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      padding: 40px 32px;
+      border-radius: 16px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+    }
+
+    .logo {
+      text-align: center;
+      color: #16834a;
+      font-size: 30px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #202820;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #777;
+      margin-bottom: 28px;
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d8e0da;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #16834a;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #16834a;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #106b3b;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .message {
+      margin-top: 15px;
+      font-size: 14px;
+      text-align: center;
+      color: #d32f2f;
+      overflow-wrap: anywhere;
+    }
+
+    .forgot-link {
+      text-align: right;
+      margin-top: -8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .forgot-link a {
+      color: #16834a;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 24px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .register-link a {
+      color: #16834a;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-card">
+
+    <div class="logo">ResumeIQ</div>
+
+    <h2>Welcome Back!</h2>
+    <p class="subtitle">Login to your ResumeIQ account</p>
+
+    <form id="loginForm">
+
+      <label for="email">Email Address</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="Enter your email"
+        required
+      >
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter your password"
+        required
+      >
+
+      <div class="forgot-link">
+        <a href="forgot-password.html">Forgot Password?</a>
+      </div>
+
+      <button type="submit" id="loginBtn">
+        Login
+      </button>
+
+      <p class="message" id="message"></p>
+
+    </form>
+
+    <div class="register-link">
+      Don't have an account?
+      <a href="register.html">Create Account</a>
+    </div>
+
+  </div>
+
+  <script>
+    const API_BASE = "http://localhost:3001";
+
+    const loginForm = document.getElementById("loginForm");
+    const loginBtn = document.getElementById("loginBtn");
+    const message = document.getElementById("message");
+
+    loginForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      message.textContent = "";
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Logging in...";
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      try {
+        const response = await fetch(`${API_BASE}/api/auth/login`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            email: email,
+            password: password
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Login failed. Please try again.");
+        }
+
+        if (!data.token || !data.user) {
+          throw new Error("Invalid server response. Please try again.");
+        }
+
+        localStorage.setItem("resumeiq_token", data.token);
+        localStorage.setItem("resumeiq_user", JSON.stringify(data.user));
+
+        window.location.href = "index.html";
+
+      } catch (error) {
+        message.textContent = error.message;
+
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Login";
+      }
+    });
+  </script>
+
+</body>
+</html>
