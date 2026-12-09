@@ -1,5 +1,5 @@
 
-const API_BASE = "http://localhost:3001";
+const API_BASE = "https://resumeiq-backend-3eh1.onrender.com";
 
 // ==========================================
 // AUTHENTICATION HELPERS
